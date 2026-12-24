@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shturmline — Генеральный спонсор Nameless Awards 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Unbounded:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Unbounded', 'Montserrat', 'Inter', 'sans-serif'],
+            heading: ['Montserrat', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --mint: #14c6b8;
+      --mint-deep: #0c3d4a;
+      --cyan-glow: #19d3c5;
+      --bg-black: #030709;
+      --bg-teal: #072730;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: #eef9f8;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 78% 48% at 50% 6%, rgba(25, 211, 197, 0.22), transparent 62%),
+        radial-gradient(circle at 86% 42%, rgba(12, 61, 74, 0.65), transparent 56%),
+        radial-gradient(circle at 14% 72%, rgba(7, 39, 48, 0.72), transparent 58%),
+        linear-gradient(180deg, #072730 0%, #05181e 34%, #030709 78%, #020507 100%);
+      overflow-x: hidden;
+    }
+
+    .scene-vignette {
+      background: radial-gradient(
+        circle at 50% 35%,
+        rgba(3, 7, 9, 0) 38%,
+        rgba(3, 7, 9, 0.52) 78%,
+        rgba(2, 5, 7, 0.92) 100%
+      );
+    }
+
+    .neon-border {
+      box-shadow:
+        0 0 0 1px rgba(20, 198, 184, 0.52),
+        0 34px 88px -12px rgba(0, 0, 0, 0.95),
+        0 18px 56px -10px rgba(18, 168, 216, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .card-shadow {
+      box-shadow:
+        0 28px 68px -14px rgba(0, 0, 0, 0.92),
+        0 12px 34px -8px rgba(18, 168, 216, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .capsule-btn {
+      border-radius: 9999px;
+      border: 2.5px solid #19d3c5;
+      background: linear-gradient(180deg, #1b2528 0%, #10181b 100%);
+      color: #f2fbfa;
+      box-shadow:
+        0 18px 44px -10px rgba(0, 0, 0, 0.92),
+        0 0 24px -4px rgba(20, 198, 184, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .capsule-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #6bf7ec;
+      color: #ffffff;
+      box-shadow:
+        0 24px 54px -10px rgba(0, 0, 0, 0.96),
+        0 0 34px rgba(25, 211, 197, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .capsule-btn-subtle {
+      border-radius: 9999px;
+      border: 1.5px solid rgba(25, 211, 197, 0.62);
+      background: linear-gradient(180deg, #141f22 0%, #0b1215 100%);
+      color: #d8f8f5;
+      box-shadow:
+        0 14px 32px -10px rgba(0, 0, 0, 0.88),
+        0 0 16px -4px rgba(18, 168, 216, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .capsule-btn-subtle:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #19d3c5;
+      color: #19d3c5;
+      box-shadow:
+        0 18px 38px -10px rgba(0, 0, 0, 0.92),
+        0 0 24px rgba(25, 211, 197, 0.5);
+    }
+
+    .twitch-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(25, 211, 197, 0.58);
+      background: linear-gradient(180deg, rgba(11, 45, 52, 0.92) 0%, rgba(6, 25, 30, 0.96) 100%);
+      color: #6bf7ec;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.375rem 0.75rem;
+      box-shadow:
+        0 0 12px rgba(25, 211, 197, 0.28),
+        inset 0 0 10px rgba(25, 211, 197, 0.14);
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .twitch-pill:hover:not(:disabled) {
+      border-color: #98fbf3;
+      background: linear-gradient(180deg, rgba(16, 63, 72, 0.96) 0%, rgba(8, 34, 40, 1) 100%);
+      color: #b7fdf8;
+      box-shadow:
+        0 0 18px rgba(25, 211, 197, 0.5),
+        inset 0 0 14px rgba(25, 211, 197, 0.24);
+    }
+
+    .footer-fade {
+      background: linear-gradient(
+        180deg,
+        rgba(3, 7, 9, 0) 0%,
+        rgba(3, 7, 9, 0.9) 50%,
+        #020507 100%
+      );
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    .float-slow {
+      transform-origin: center center;
+      will-change: transform;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#14c6b8]/30 selection:text-white">
+  <div class="pointer-events-none fixed inset-0 scene-vignette z-0" aria-hidden="true"></div>
+
+  <header class="relative z-20 border-b border-[#14c6b8]/30 bg-[#030709]/85 shadow-[0_18px_48px_rgba(0,0,0,0.88)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="#home" data-route="home" class="route-tab flex items-center gap-3 shrink-0 group">
+        <span class="font-display text-sm sm:text-base font-extrabold tracking-wider text-white group-hover:text-[#19d3c5] transition-colors">
+          SHTURMLINE
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-2 shrink-0 whitespace-nowrap text-xs sm:text-sm" aria-label="Основная навигация">
+        <button
+          type="button"
+          id="tab-home"
+          data-route="home"
+          class="route-tab capsule-btn px-4 py-2 font-semibold"
+        >
+          Главная
+        </button>
+        <button
+          type="button"
+          id="tab-barabashka"
+          data-route="barabashka"
+          class="route-tab capsule-btn-subtle px-4 py-2 font-semibold"
+        >
+          Барабашка
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 flex-1">
+    <div id="view-home">
+      <section class="relative mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24 text-center overflow-visible">
+        <div
+          class="pointer-events-none absolute left-1/2 top-16 -z-10 h-56 w-[88%] max-w-2xl -translate-x-1/2 rounded-full bg-[#0c3d4a]/55 blur-3xl"
+          aria-hidden="true"
+        ></div>
+
+        <div class="mx-auto mb-8 flex w-full max-w-2xl items-center justify-center py-3 overflow-visible">
+          <div class="float-slow inline-flex items-center justify-center px-2 py-2 -translate-x-3 sm:-translate-x-5">
+            <img
+              id="hero-logo"
+              src="shtline.png"
+              alt="Логотип Shturmline"
+              class="block mx-auto max-h-44 sm:max-h-56 w-auto max-w-full object-contain rounded-[1.4rem]"
+            />
+          </div>
+
+          <div
+            id="hero-logo-fallback"
+            class="hidden w-full flex-col sm:flex-row items-center justify-center gap-4 rounded-[1.4rem] border-4 border-[#14c6b8] bg-[#161e20] px-6 py-6 sm:px-10 sm:py-7"
+          >
+            <span class="font-display text-2xl sm:text-4xl font-extrabold italic tracking-wider text-white uppercase">
+              Shturmline
+            </span>
+            <svg class="h-14 w-14 shrink-0 text-[#19d3c5]" viewBox="0 0 120 130" fill="currentColor" aria-hidden="true">
+              <path d="M36 56 C24 22, 22 6, 33 6 C44 6, 52 28, 56 54 L64 54 C68 28, 76 6, 87 6 C98 6, 96 22, 84 56 L96 62 Q103 74 96 96 L73 121 Q60 130 47 121 L24 96 Q17 74 24 62 Z" />
+              <ellipse cx="44" cy="87" rx="6.2" ry="4.6" fill="#ffffff" />
+              <ellipse cx="76" cy="87" rx="6.2" ry="4.6" fill="#ffffff" />
+              <path d="M54 102 L60 107 L66 102 M60 107 L60 115" fill="none" stroke="#161e20" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="mx-auto max-w-4xl text-center font-heading text-2xl sm:text-4xl md:text-[2.75rem] font-extrabold leading-tight tracking-tight text-white">
+          Shturmline - ваш выгодный способ выйграть "200" на барабане!
+        </h1>
+
+        <p class="mx-auto mt-5 max-w-2xl text-center text-base sm:text-lg leading-relaxed text-slate-300">
+          Официально неофициальный спонсор хорошего настроения, подозрительно удачных прокрутов и громких аплодисментов в голосовом канале. Никаких гарантий — только чистый вайб.
+        </p>
+
+        <div class="mx-auto mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#projects"
+            class="capsule-btn-subtle inline-flex items-center justify-center gap-2.5 px-7 py-3.5 font-heading text-sm sm:text-base font-bold"
+          >
+            <span>Смотреть проекты</span>
+          </a>
+          <button
+            type="button"
+            id="hero-spin-cta"
+            class="capsule-btn inline-flex items-center justify-center gap-2.5 px-8 py-3.5 font-heading text-sm sm:text-base font-extrabold tracking-wide"
+          >
+            <span>Крутить барабан</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="projects" class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#19d3c5]">
+              Portfolio &amp; Grants
+            </p>
+            <h2 class="mt-2 font-heading text-2xl sm:text-4xl font-extrabold text-white">
+              Проекты, которые мы спонсируем
+            </h2>
+          </div>
+        </div>
+
+        <div class="relative rounded-3xl border border-[#14c6b8]/32 bg-[#040e12]/90 p-3 sm:p-6 neon-border">
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center bg-[#040d10]/88 p-4 sm:p-7 rounded-2xl border border-[#14c6b8]/15 card-shadow">
+            <div class="lg:col-span-7 relative overflow-hidden rounded-xl border border-[#14c6b8]/30 bg-[#030709] aspect-[16/9] shadow-[0_18px_40px_rgba(0,0,0,0.72)]">
+              <img
+                id="project-img"
+                src="nma2026.jpeg"
+                alt="Nameless Awards 2026"
+                class="h-full w-full object-cover"
+              />
+              <div
+                id="project-fallback"
+                class="hidden h-full w-full flex-col items-center justify-center p-6 text-center bg-[radial-gradient(circle_at_center,rgba(20,198,184,0.24),#030709_72%)]"
+              >
+                <span class="font-display text-2xl sm:text-4xl font-extrabold tracking-wider text-[#19d3c5]">
+                  Nameless Awards 2026
+                </span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-center text-left">
+              <div class="inline-flex w-fit items-center gap-2 rounded-full border border-[#14c6b8]/45 bg-[#14c6b8]/15 px-3.5 py-1 text-xs font-semibold text-[#19d3c5]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#19d3c5]"></span>
+                Генеральный спонсор
+              </div>
+              <h3 class="mt-4 font-heading text-2xl sm:text-3xl font-extrabold text-white">
+                Nameless Awards 2026
+              </h3>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+                Главная премия сервера, где номинации звучат солидно, а спонсорские вставки от Shturmline появляются ровно в самый драматичный момент.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-barabashka" class="hidden">
+      <section class="relative mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24 text-center">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#14c6b8]/45 bg-[#14c6b8]/12 px-3.5 py-1 font-mono text-xs text-[#19d3c5]">
+          <span>#barabashka</span>
+        </div>
+
+        <h1 class="mt-4 font-heading text-3xl sm:text-5xl font-extrabold text-white">
+          Барабашка Shturmline
+        </h1>
+        <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-slate-300">
+          Без регистраций и балансов — крутите барабан от 100 до 10000 и ловите «200».
+        </p>
+
+        <div class="mx-auto mt-9 relative w-72 h-72 sm:w-96 sm:h-96">
+          <div
+            class="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 z-20 h-0 w-0 border-x-[16px] border-x-transparent border-t-[30px] border-t-[#19d3c5] drop-shadow-[0_4px_12px_rgba(25,211,197,0.65)]"
+            aria-hidden="true"
+          ></div>
+          <canvas
+            id="wheel-canvas"
+            width="480"
+            height="480"
+            class="h-full w-full rounded-full border-4 border-[#14c6b8] bg-[#040e12] shadow-[0_26px_70px_rgba(0,0,0,0.88),0_0_40px_rgba(20,198,184,0.35)]"
+          ></canvas>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <button
+            type="button"
+            id="spin-wheel-btn"
+            class="capsule-btn px-9 py-3.5 font-heading text-sm sm:text-base font-extrabold tracking-wide disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Крутить барабан
+          </button>
+          <button
+            type="button"
+            data-route="home"
+            class="route-tab capsule-btn-subtle px-6 py-3.5 text-sm font-semibold"
+          >
+            На главную
+          </button>
+        </div>
+
+        <div
+          id="wheel-result"
+          aria-live="polite"
+          class="mt-6 min-h-[2rem] font-heading text-xl sm:text-2xl font-extrabold text-[#19d3c5] drop-shadow-[0_0_16px_rgba(25,211,197,0.45)]"
+        ></div>
+
+        <div id="wheel-gift" class="mt-3 min-h-[2.5rem] flex items-center justify-center"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="footer-fade h-28 sm:h-36 w-full pointer-events-none" aria-hidden="true"></div>
+
+  <footer id="contacts" class="relative z-10 bg-[#020507] border-t border-[#14c6b8]/30 shadow-[0_-24px_64px_rgba(0,0,0,0.95)] pt-10 pb-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-[#19d3c5]">
+            Hotline &amp; Legal Vibes
+          </span>
+          <h2 class="mt-1 font-heading text-xl sm:text-2xl font-bold text-white">
+            Контакты генерального спонсора
+          </h2>
+        </div>
+        <p class="text-xs text-slate-500">
+          Официальный штаб спонсорских обещаний
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-white/10 bg-[#040a0d] p-6 card-shadow">
+          <h3 class="font-heading text-base font-bold text-[#19d3c5] tracking-wide">
+            Цифры - знаешь
+          </h3>
+          <p class="mt-1.5 text-xs text-slate-400">
+            Горячая линия для тех, кто уже всё понял.
+          </p>
+          <div class="mt-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <span class="text-sm font-medium text-slate-200">Цифры</span>
+              <a
+                href="https://www.youtube.com/watch?v=Aywzife7rDE"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="twitch-pill"
+              >
+                Цифры
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-[#040a0d] p-6 card-shadow">
+          <h3 class="font-heading text-base font-bold text-[#19d3c5] tracking-wide">
+            Где подписать - помнишь
+          </h3>
+          <p class="mt-1.5 text-xs text-slate-400">
+            Договор о намерениях похлопать номинантам.
+          </p>
+          <div class="mt-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <span class="text-sm font-medium text-slate-200">Ну реально знаешь ведь</span>
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                class="twitch-pill cursor-default"
+              >
+                Рял
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-[#040a0d] p-6 card-shadow">
+          <h3 class="font-heading text-base font-bold text-[#19d3c5] tracking-wide">
+            Связь - Свась
+          </h3>
+          <p class="mt-1.5 text-xs text-slate-400">
+            Прямой канал с отделом кроличьих коммуникаций.
+          </p>
+          <div class="mt-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <span class="text-sm font-medium text-slate-200">Chumusski</span>
+              <a
+                href="https://www.twitch.tv/chumusuki"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="twitch-pill uppercase tracking-wider"
+              >
+                Twitch
+              </a>
+            </div>
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <span class="text-sm font-medium text-slate-200">Bars</span>
+              <a
+                href="https://www.twitch.tv/barsimilian"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="twitch-pill uppercase tracking-wider"
+              >
+                Twitch
+              </a>
+            </div>
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+              <span class="text-sm font-medium text-slate-200">Dot_Chiken</span>
+              <a
+                href="https://www.twitch.tv/dot_chiken"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="twitch-pill uppercase tracking-wider"
+              >
+                Twitch
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-start gap-1.5 border-t border-white/10 pt-6 text-xs text-slate-500">
+        <span>© 2026 Shturmline. Шуточный проект для Discord-премии Nameless Awards 2026.</span>
+        <span>Не является финансовой услугой и не требует депозита.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const viewHome = document.getElementById('view-home');
+    const viewBarabashka = document.getElementById('view-barabashka');
+    const routeButtons = document.querySelectorAll('[data-route]');
+    const heroLogo = document.getElementById('hero-logo');
+    const heroLogoFallback = document.getElementById('hero-logo-fallback');
+    const projectImg = document.getElementById('project-img');
+    const projectFallback = document.getElementById('project-fallback');
+    const heroSpinCta = document.getElementById('hero-spin-cta');
+    const wheelCanvas = document.getElementById('wheel-canvas');
+    const spinWheelBtn = document.getElementById('spin-wheel-btn');
+    const wheelResult = document.getElementById('wheel-result');
+    const wheelGift = document.getElementById('wheel-gift');
+
+    let wheelAngle = 0;
+    let wheelSpinning = false;
+    let pendingAutoSpin = false;
+
+    function setRoute(route, syncHash = true) {
+      const normalized = route === 'barabashka' ? 'barabashka' : 'home';
+      const isBarabashka = normalized === 'barabashka';
+
+      viewHome.classList.toggle('hidden', isBarabashka);
+      viewBarabashka.classList.toggle('hidden', !isBarabashka);
+
+      if (syncHash) {
+        const nextHash = `#${normalized}`;
+        if (window.location.hash !== nextHash) {
+          try {
+            history.replaceState(null, '', nextHash);
+          } catch (e) {
+            window.location.hash = nextHash;
+          }
+        }
+      }
+
+      document.querySelectorAll('nav .route-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-route') === normalized;
+        btn.className = active
+          ? 'route-tab capsule-btn px-4 py-2 font-semibold'
+          : 'route-tab capsule-btn-subtle px-4 py-2 font-semibold';
+      });
+
+      if (isBarabashka) {
+        drawWheel();
+        if (pendingAutoSpin && !wheelSpinning) {
+          pendingAutoSpin = false;
+          requestAnimationFrame(() => spinWheelBtn.click());
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    routeButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setRoute(btn.getAttribute('data-route') || 'home');
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      setRoute(window.location.hash.replace('#', ''), false);
+    });
+
+    heroSpinCta.addEventListener('click', () => {
+      pendingAutoSpin = true;
+      setRoute('barabashka');
+    });
+
+    heroLogo.addEventListener('error', () => {
+      heroLogo.parentElement.classList.add('hidden');
+      heroLogoFallback.classList.remove('hidden');
+      heroLogoFallback.classList.add('flex');
+    });
+
+    projectImg.addEventListener('error', () => {
+      projectImg.classList.add('hidden');
+      projectFallback.classList.remove('hidden');
+      projectFallback.classList.add('flex');
+    });
+
+    const WHEEL_SECTORS = [100, 200, 500, 1000, 2500, 5000, 7500, 10000];
+    const WHEEL_COLORS = ['#092228', '#0d343d', '#071b20', '#104450', '#0b2931', '#135260', '#081e24', '#0e3c47'];
+
+    function drawWheel() {
+      const ctx = wheelCanvas.getContext('2d');
+      if (!ctx) return;
+
+      const cx = wheelCanvas.width / 2;
+      const cy = wheelCanvas.height / 2;
+      const radius = cx - 10;
+      const arc = (Math.PI * 2) / WHEEL_SECTORS.length;
+
+      ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+
+      WHEEL_SECTORS.forEach((value, i) => {
+        const start = wheelAngle + i * arc;
+        const end = start + arc;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(20, 198, 184, 0.42)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = value === 200 ? '#5ef2e6' : '#eef9f8';
+        ctx.font = '800 26px Montserrat, Inter, sans-serif';
+        ctx.fillText(String(value), radius - 24, 9);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+      ctx.fillStyle = '#050e11';
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = '#19d3c5';
+      ctx.stroke();
+    }
+
+    function reloadTenorEmbedScript() {
+      const oldScript = document.querySelector('script[data-tenor-embed="true"]');
+      if (oldScript) {
+        oldScript.remove();
+      }
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      script.dataset.tenorEmbed = 'true';
+      script.src = 'https://tenor.com/embed.js';
+      document.body.appendChild(script);
+    }
+
+    function renderTenorSector({ postId, aspectRatio, href, label, searchHref, searchLabel }) {
+      wheelGift.innerHTML = `
+        <div class="w-full max-w-[340px] rounded-xl overflow-hidden border border-[#14c6b8]/40 shadow-[0_14px_34px_rgba(0,0,0,0.85)] bg-[#040e12]">
+          <div
+            class="tenor-gif-embed"
+            data-postid="${postId}"
+            data-share-method="host"
+            data-aspect-ratio="${aspectRatio}"
+            data-width="100%"
+          >
+            <a href="${href}">${label}</a>from
+            <a href="${searchHref}">${searchLabel}</a>
+          </div>
+        </div>
+      `;
+      reloadTenorEmbedScript();
+    }
+
+    function renderSectorReward(value) {
+      if (value === 100) {
+        const img = document.createElement('img');
+        img.src = 'https://cdn.discordapp.com/attachments/1093552888346857632/1580666011487830036/arut.gif?ex=6b2e19b0&is=6b2cc830&hm=e424acfb520bb506a055b9b46fff707d118fbb482090cc029894284b6d112a18&';
+        img.alt = 'Гифка за 100';
+        img.className = 'max-h-56 w-auto rounded-xl border border-[#14c6b8]/40 shadow-[0_14px_34px_rgba(0,0,0,0.85)]';
+        wheelGift.appendChild(img);
+        return;
+      }
+
+      if (value === 200) {
+        const giftLink = document.createElement('a');
+        giftLink.href = 'https://clck.ru/3XqCbU';
+        giftLink.target = '_blank';
+        giftLink.rel = 'noopener noreferrer';
+        giftLink.textContent = 'Подарок';
+        giftLink.className = 'twitch-pill px-5 py-2 text-sm uppercase tracking-wider';
+        wheelGift.appendChild(giftLink);
+        return;
+      }
+
+      if (value === 500) {
+        renderTenorSector({
+          postId: '9502693151878829798',
+          aspectRatio: '2.97297',
+          href: 'https://tenor.com/view/mmm-cat-happy-mmm-mmm-mmm-gif-9502693151878829798',
+          label: 'Mmm Cat GIF',
+          searchHref: 'https://tenor.com/search/mmm-gifs',
+          searchLabel: 'Mmm GIFs',
+        });
+        return;
+      }
+
+      if (value === 1000) {
+        renderTenorSector({
+          postId: '25330530',
+          aspectRatio: '1.5311',
+          href: 'https://tenor.com/view/ofergang-daniel-gif-25330530',
+          label: 'Ofergang Daniel GIF',
+          searchHref: 'https://tenor.com/search/ofergang-gifs',
+          searchLabel: 'Ofergang GIFs',
+        });
+        return;
+      }
+
+      if (value === 2500) {
+        renderTenorSector({
+          postId: '11437563165283047467',
+          aspectRatio: '2.3271',
+          href: 'https://tenor.com/view/bowser-fart-gif-11437563165283047467',
+          label: 'Bowser Fart GIF',
+          searchHref: 'https://tenor.com/search/bowser+fart-gifs',
+          searchLabel: 'Bowser Fart GIFs',
+        });
+        return;
+      }
+
+      if (value === 5000) {
+        const img = document.createElement('img');
+        img.src = 'https://cdn.discordapp.com/attachments/1093530885057425470/1585622344800534558/rwBW4yLp.gif?ex=6b2e5562&is=6b2d03e2&hm=26e4ed51339f0c9586766a3c78885767d495fa0746968a91f70ccece81eb049f&';
+        img.alt = 'Гифка за 5000';
+        img.className = 'max-h-56 w-auto rounded-xl border border-[#14c6b8]/40 shadow-[0_14px_34px_rgba(0,0,0,0.85)]';
+        wheelGift.appendChild(img);
+        return;
+      }
+
+      if (value === 7500) {
+        renderTenorSector({
+          postId: '1470230787957426753',
+          aspectRatio: '1.01633',
+          href: 'https://tenor.com/view/tung-tung-tung-sahur-tung-tung-god-tung-brainrot-gif-1470230787957426753',
+          label: 'Tung Tung Tung Sahur Tung Tung God GIF',
+          searchHref: 'https://tenor.com/search/tung+tung+tung+sahur-gifs',
+          searchLabel: 'Tung Tung Tung Sahur GIFs',
+        });
+        return;
+      }
+
+      if (value === 10000) {
+        renderTenorSector({
+          postId: '12848622074866271795',
+          aspectRatio: '1.33155',
+          href: 'https://tenor.com/view/%D0%BC%D0%BC%D0%BC-%D0%B0%D0%B0%D0%B0-%D0%BC%D0%BC-%D0%B0%D0%B0-%D0%BC-gif-12848622074866271795',
+          label: 'ммм ааа GIF',
+          searchHref: 'https://tenor.com/search/%D0%BC%D0%BC%D0%BC-gifs',
+          searchLabel: 'ммм GIFs',
+        });
+      }
+    }
+
+    spinWheelBtn.addEventListener('click', () => {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      spinWheelBtn.disabled = true;
+      wheelResult.textContent = '';
+      wheelGift.innerHTML = '';
+
+      const startAngle = wheelAngle;
+      const extraSpins = Math.PI * 2 * (5 + Math.floor(Math.random() * 4));
+      const randomOffset = Math.random() * Math.PI * 2;
+      const targetAngle = startAngle + extraSpins + randomOffset;
+      const duration = 3400;
+      const startTime = performance.now();
+
+      function animate(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + (targetAngle - startAngle) * eased;
+        drawWheel();
+
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          const arc = (Math.PI * 2) / WHEEL_SECTORS.length;
+          const pointerAngle =
+            (Math.PI * 1.5 - (wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(pointerAngle / arc) % WHEEL_SECTORS.length;
+          const value = WHEEL_SECTORS[idx];
+          wheelResult.textContent =
+            value === 200 ? 'Выпало 200 — классика Shturmline!' : `Выпало: ${value}`;
+
+          renderSectorReward(value);
+
+          wheelSpinning = false;
+          spinWheelBtn.disabled = false;
+        }
+      }
+
+      requestAnimationFrame(animate);
+    });
+
+    drawWheel();
+    if (window.location.hash.replace('#', '') === 'barabashka') {
+      setRoute('barabashka', false);
+    }
+  </script>
+</body>
+</html>
